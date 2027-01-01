@@ -1,0 +1,4 @@
+interface:
+  display_name: "Motion Tweaker"
+  short_description: "将代码视频工程变成带镜头专属控件、实时预览和导出的 HTML 调试台"
+  default_prompt: "用 $motion-tweaker 为刚生成的视频工程创建专属 HTML 调试台，按镜头调效果、对比原版并导出。"

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,minimum-scale=1">
+<meta name="motion-tweaker" content="1">
+<meta name="color-scheme" content="dark">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline' data: blob:; style-src 'unsafe-inline' data:; font-src data: blob:; img-src data: blob:; media-src data: blob:; frame-src data: blob: 'self'; worker-src blob:; connect-src blob: data:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Motion Tweaker</title>
+<style>@@STYLE@@</style>
+</head>
+<body>
+<main id="app">
+<header id="top">
+  <div class="identity"><svg viewBox="0 0 40 32" fill="currentColor" aria-hidden="true"><path d="M1 28 11 4h7L8 28zM12 28 22 4h7L19 28zM23 28 33 4h6L29 28z"/></svg>Motion<span>Tweaker</span></div>
+  <i class="line"></i><strong id="projectName"></strong>
+  <div id="saved"><i></i><span>本地工程</span></div><div class="spacer"></div>
+  <button id="undo" data-i="undo" title="撤销 (⌘ Z)" class="icon"></button>
+  <button id="redo" data-i="redo" title="重做 (⇧ ⌘ Z)" class="icon"></button>
+  <i class="line desktop"></i>
+  <button id="presets" class="outline" data-i="sliders">参数预设<span data-i="down"></span></button>
+  <button id="out" class="primary" data-i="export">导出视频</button>
+</header>
+<section id="shots" class="panel">
+  <div class="head"><span data-i="layers"></span>镜头列表<span id="total" class="badge"></span><span class="spacer"></span>
+    <button class="icon small" data-i="list" id="compact" title="切换紧凑列表"></button></div>
+  <div id="shotList" class="scroll"></div>
+  <div class="shotFoot"><button id="help" data-i="keyboard">快捷键<span class="spacer"></span><kbd>?</kbd></button></div>
+</section>
+<section id="viewer">
+  <div class="viewTools">
+    <div class="readout"><span data-i="monitor"></span><span id="size"></span><b></b><span id="fps"></span></div>
+    <span class="spacer"></span>
+    <button class="mini" id="compare" data-i="compare" title="原始与当前左右对比 (C)">对比</button>
+    <i class="line"></i><button class="icon" id="safe" data-i="safe" title="构图辅助线 (G)"></button>
+    <button class="icon" id="full" data-i="expand" title="放大预览 (F)"></button>
+  </div>
+  <div id="stage">
+    <div id="picture">
+      <div id="current" class="surface"></div>
+      <div id="original" class="surface" hidden></div>
+      <div id="guides" hidden></div>
+      <div id="split" hidden><span data-i="split"></span></div>
+      <div id="leftTag" class="tag" hidden>原始</div><div id="rightTag" class="tag" hidden>当前</div>
+      <div id="overlay" hidden><svg id="pathViz" viewBox="0 0 100 100" preserveAspectRatio="none"><polyline vector-effect="non-scaling-stroke"/></svg></div>
+    </div>
+    <button id="donePoints" class="primary" data-i="check" hidden>完成定位</button>
+    <div id="loading"><div class="ring"></div><span>正在准备画面</span></div>
+  </div>
+  <div class="transport">
+    <div class="clock"><span id="now" title="当前时间码"></span><span class="sep">/</span><span id="length"></span></div>
+    <div class="shuttle">
+      <button id="repeat" class="icon" data-i="repeat" title="循环当前镜头 (L)"></button>
+      <button id="prev" class="icon" data-i="prev" title="上一帧 (←)"></button>
+      <button id="play" data-i="play" title="播放或暂停 (空格)"></button>
+      <button id="next" class="icon" data-i="next" title="下一帧 (→)"></button>
+      <button id="freeze" class="icon" data-i="camera" title="保存当前帧 PNG"></button>
+    </div>
+    <div class="sound">
+      <button id="volume" data-i="sound" class="icon" title="监听静音 (M)"></button>
+      <select id="speed" aria-label="预览倍速" title="预览倍速，导出保持原速"><option value="0.25">0.25×</option><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.5">1.5×</option><option value="2">2×</option></select>
+    </div>
+  </div>
+</section>
+<aside id="inspector" class="panel">
+  <div class="head"><span data-i="tune"></span>参数调节<span class="spacer"></span>
+    <button id="reset" class="subtle" data-i="reset" title="恢复当前镜头默认值">重置</button></div>
+  <div id="tabs"></div><div id="options" class="scroll"></div>
+</aside>
+<section id="timeline">
+  <div class="timelineTools">
+    <span data-i="time"></span><strong>时间轴</strong>
+    <span class="frameCount" id="frameCount"></span>
+    <span class="spacer"></span>
+    <button class="mini icon" data-i="marker" id="marks" title="显示或隐藏节拍标记"></button>
+    <button class="mini icon" data-i="magnet" id="snap" title="吸附到节拍和剪切点 (S)"></button>
+    <i class="line"></i>
+    <button class="icon small" id="less" data-i="minus" title="缩小时间轴"></button>
+    <input type="range" id="zoom" min="1" max="6" step="0.1" value="1" aria-label="时间轴缩放">
+    <button class="icon small" id="more" data-i="plus" title="放大时间轴"></button>
+    <button class="icon small" id="fit" data-i="fit" title="适合窗口"></button>
+  </div>
+  <div id="lanes">
+    <div id="legend"><div></div><div data-i="film"><span>画面</span></div><div data-i="wave" id="audioLabel"><span>音频</span></div></div>
+    <div id="trackScroll" class="scroll">
+      <div id="tracks" tabindex="0" aria-label="时间轴，单击跳转，拖动定位">
+        <div id="ruler"></div><div id="clips"></div>
+        <div id="waveLane"><canvas id="waveform"></canvas></div>
+        <div id="cursor"></div>
+      </div>
+    </div>
+  </div>
+</section>
+</main>
+<div id="menu" hidden></div><input id="file" type="file" accept=".json,application/json" hidden>
+<div id="toast" role="status" hidden></div>
+<dialog id="modal"><div id="dialogBody"></div></dialog>
+<script id="source" type="application/json">@@PAYLOAD@@</script>
+<script>
+"use strict";
+@@ICONS@@
+@@ADAPTER@@
+@@DESK@@
+</script></body></html>
