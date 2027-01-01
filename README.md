@@ -6,11 +6,16 @@
 
 调试台是一个可离线打开的 HTML 文件，支持逐帧预览、原版对比和 JSON 预设。
 
-## 配合哪些视频生成 Skill 使用？
+## 配合哪些开源视频 Skill 使用？
 
-推荐搭配 **`ai-video-studio` → `motion-tweaker`**。前者负责策划、分镜、动画制作和初次渲染，后者接手源工程，生成专属调试台。也可以直接接入 `hyperframes` 生成的 HTML 动画工程，或使用 `remotion-best-practices` 指导制作的 Remotion 工程。Remotion 项目需要根据组件和时间轴编写适配器。
+已有代码视频工程时，直接调用 `motion-tweaker` 即可。需要先制作视频时，可以从下面两个公开项目中选一个。
 
-生成视频时保留源代码、素材、时间轴和渲染入口。初版完成后，在同一会话里让智能体调用 Motion Tweaker。换了会话就提供源工程路径。已有代码工程可以直接从调试这一步开始。
+| 开源 Skill | 适用场景 | 官方安装命令 |
+| --- | --- | --- |
+| [HyperFrames](https://github.com/heygen-com/hyperframes) | 用 HTML、CSS 和 JavaScript 制作动画并渲染视频 | `npx skills add heygen-com/hyperframes` |
+| [Remotion Best Practices](https://github.com/remotion-dev/skills) | 指导智能体用 React 和 Remotion 编写视频组件及时间轴 | `npx skills add remotion-dev/skills` |
+
+初版视频完成后，保留源代码、素材、时间轴和渲染入口。在同一会话中调用 `motion-tweaker`，或在新会话中提供源工程路径。智能体会根据项目编写适配器，把镜头参数接到专属调试台上。
 
 ## 示例 · 点亮高淳
 
