@@ -6,16 +6,21 @@
 
 调试台是一个可离线打开的 HTML 文件，支持逐帧预览、原版对比和 JSON 预设。
 
-## 配合哪些开源视频 Skill 使用？
+## 从抖音参考视频到专属调试台
 
-已有代码视频工程时，直接调用 `motion-tweaker` 即可。需要先制作视频时，可以从下面两个公开项目中选一个。
+已有代码工程可以直接调用 `motion-tweaker`。从抖音链接开始时，先选一个分析 Skill，再让智能体结合你的素材生成可编辑工程。下面三个项目按用途选用。
 
-| 开源 Skill | 适用场景 | 官方安装命令 |
+| 公开 Skill | 输入 | 输出与限制 |
 | --- | --- | --- |
-| [HyperFrames](https://github.com/heygen-com/hyperframes) | 用 HTML、CSS 和 JavaScript 制作动画并渲染视频 | `npx skills add heygen-com/hyperframes` |
-| [Remotion Best Practices](https://github.com/remotion-dev/skills) | 指导智能体用 React 和 Remotion 编写视频组件及时间轴 | `npx skills add remotion-dev/skills` |
+| [viral-video-distiller-pro](https://github.com/YvanDeng/viral-video-distiller-pro) | 抖音分享链接或本地视频 | 分析节奏、字幕和镜头，输出改编方案、分镜和渲染清单。需要另接渲染器。 |
+| [viral-video-breakdown](https://github.com/KINNONG/viral-video-breakdown) | 抖音分享文本、链接或本地视频 | 提取关键帧、转写和拆解报告，适合先判断哪些效果可以用代码实现。 |
+| [reverse-any-video](https://github.com/heygen-com/hyperframes/blob/main/skills/reverse-any-video/SKILL.md) | 有权使用的本地参考视频 | 重建可编辑的 HyperFrames 工程。该功能需要 HyperFrames Pro。 |
 
-初版视频完成后，保留源代码、素材、时间轴和渲染入口。在同一会话中调用 `motion-tweaker`，或在新会话中提供源工程路径。智能体会根据项目编写适配器，把镜头参数接到专属调试台上。
+**从链接开始**，可以把下面这段话发给智能体。链接无法解析时，提供有权使用的本地视频。
+
+> 分析这条抖音链接的镜头节奏和动效。用我提供的素材做一版原创动画，先说明哪些效果可以用代码实现。生成初版后保留渲染代码、素材和时间轴，再用 Motion Tweaker 为每个镜头生成专属 HTML 调试台。
+
+分析报告、分镜和渲染清单还需要转成实际可运行的代码工程。Motion Tweaker 读取这个工程，为每个镜头绑定可调参数。上述项目的能力依据各自的公开文档整理，尚未做端到端联调。
 
 ## 示例 · 点亮高淳
 
